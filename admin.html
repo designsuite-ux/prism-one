@@ -48,7 +48,11 @@ label.field{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:up
 .btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .foot{text-align:center;font-size:14px;color:var(--muted)}
 </style>
-</head>
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    </head>
 <body>
 <div id="staticrypt_loading" class="spinner"></div>
 <div id="staticrypt_content" class="wrap hidden">
@@ -486,6 +490,14 @@ function init(staticryptConfig, templateConfig) {
         } else {
             document.write(plainHTML);
             document.close();
+            // keep the favicon after the decrypted page replaces this document
+            if (!document.querySelector('link[rel~="icon"]')) {
+                [["image/svg+xml", "favicon.svg"], ["image/png", "favicon-32.png"], [null, "favicon.ico"]].forEach(function (i) {
+                    var l = document.createElement("link");
+                    l.rel = "icon"; if (i[0]) l.type = i[0]; l.href = new URL(i[1], location.href).href;
+                    document.head.appendChild(l);
+                });
+            }
         }
 
         return true;

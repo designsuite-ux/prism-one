@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .ink { stroke: #2F2E33; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #F4F1EA; } }
+  </style>
+  <path class="ink" d="M15 4 26 24H4Z" stroke-width="2" stroke-linejoin="round"/>
+  <path class="ink" d="M1.5 17.6 8 16.3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20.4 14.4 30.5 8.8" stroke="#F4B63F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20.4 14.4 30.5 20" stroke="#4FB3A0" stroke-width="2" stroke-linecap="round"/>
+</svg>
