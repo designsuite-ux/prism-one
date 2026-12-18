@@ -9,3 +9,5 @@
 - Commit messages: "Build N" only, with the Co-Authored-By and Claude-Session trailers.
 - Every build: update the stamp on the admin page password screen (`id="stamp"` in admin.html) to "Build N · Mon D · h:mm AM/PM PT" (current Pacific time) before committing.
 - Never push or deploy unless the user says to.
+- Editing encrypted pages: there are no plain sources in the repo. Decrypt with `npx staticrypt <file> --decrypt -d <outdir> --config <json with the page's salt>`.
+  The admin login combines username and password as `admin:<password>`; the other pages use the plain password. Ask the user for the passwords. Re-encrypt with the same salt and swap only the encrypted message into the existing wrapper, so the login screen, favicon and build stamp stay as they are.
