@@ -40,6 +40,11 @@ for f in files:
     if 'staticrypt-html' in n and 'keep the favicon' not in n:
         assert n.count(WRITE) == 1, f + ': StaticCrypt template changed, update this script'
         n = n.replace(WRITE, KEEP, 1)
+    # no "Password required" tab title or spinner flash while a remembered login unlocks the page
+    if 'staticrypt-html' in n and 'sc-quiet' not in n:
+        n = n.replace('</style>', '/* sc-quiet */ #staticrypt_loading { opacity: 0; animation: spin .8s linear infinite, scshow .2s .9s forwards; }\n@keyframes scshow { to { opacity: 1; } }\n</style>', 1)
+    if os.path.basename(f) == 'admin.html':
+        n = n.replace('<title>Password required</title>', '<title>Prism One Admin</title>', 1)
     if n != s:
         open(f, 'w', encoding='utf-8').write(n); print('updated', os.path.basename(f))
     else:
