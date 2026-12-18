@@ -7,4 +7,5 @@
   They come from the prism mark in the page header (triangle with amber and teal rays).
 - New pages: nothing extra to do beyond running the script on them.
 - Commit messages: "Build N" only, with the Co-Authored-By and Claude-Session trailers.
+- Every build: update the stamp on the admin page password screen (`id="stamp"` in admin.html) to "Build N · Mon D · h:mm AM/PM PT" (current Pacific time) before committing.
 - Never push or deploy unless the user says to.
