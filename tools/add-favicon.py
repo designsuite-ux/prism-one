@@ -45,6 +45,11 @@ for f in files:
         n = n.replace('</style>', '/* sc-quiet */ #staticrypt_loading { opacity: 0; animation: spin .8s linear infinite, scshow .2s .9s forwards; }\n@keyframes scshow { to { opacity: 1; } }\n</style>', 1)
     if os.path.basename(f) == 'admin.html':
         n = n.replace('<title>Password required</title>', '<title>Prism One Admin</title>', 1)
+    # each page keeps its own saved login, so opening one protected page never logs you out of another
+    if 'staticrypt-html' in n:
+        name = os.path.basename(f)[:-5]
+        n = n.replace('rememberPassphraseKey: "staticrypt_passphrase"', 'rememberPassphraseKey: "staticrypt_passphrase_' + name + '"')
+        n = n.replace('rememberExpirationKey: "staticrypt_expiration"', 'rememberExpirationKey: "staticrypt_expiration_' + name + '"')
     if n != s:
         open(f, 'w', encoding='utf-8').write(n); print('updated', os.path.basename(f))
     else:
